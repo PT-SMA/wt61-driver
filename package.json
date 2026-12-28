@@ -13,7 +13,8 @@
     "fixture": "bun run scripts/make-fixture.ts",
     "dev": "bun --watch index.ts",
     "build": "bun build ./index.ts --compile --outfile dist/wt61-driver",
-    "package:deb": "bun run scripts/build-deb.ts"
+    "package:deb": "bun run scripts/build-deb.ts",
+    "package:deb:container": "scripts/build-deb-container.sh"
   },
   "devDependencies": {
     "@types/bun": "latest"

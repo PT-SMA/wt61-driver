@@ -23,6 +23,13 @@ bun run package:deb arm64    # one architecture
 bun run build                # just the binary for this machine: dist/wt61-driver
 ```
 
+To build inside a container instead (podman or docker; no Bun needed on the host), with
+the same arguments and output:
+
+```bash
+scripts/build-deb-container.sh          # or: bun run package:deb:container
+```
+
 `scripts/build-deb.ts` compiles a standalone binary (`bun build --compile`; amd64 uses
 Bun's baseline build, which needs no AVX2) and writes the `.deb` itself, so it needs GNU
 tar but not dpkg. The version comes from `package.json`. The package installs:
@@ -105,6 +112,7 @@ src/modules/tcp-server.ts       pushes lines to every client, with backpressure
 src/modules/driver.ts           wires them together; status every second
 scripts/make-fixture.ts         writes the contract fixture
 scripts/build-deb.ts            the binary and the .deb (packaging/: unit, maintainer scripts)
+scripts/build-deb-container.sh  the same, inside a Bun container
 ```
 
 ## The module (WT61 spec V1.0 §7)
