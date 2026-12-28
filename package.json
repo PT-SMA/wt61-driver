@@ -1,6 +1,6 @@
 {
   "name": "wt61-driver",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "WitMotion WT61 IMU driver: serial to NDJSON over TCP",
   "author": "Yohanes Sahante <yohanes.sahante@samuderamuliaabadi.com>",
   "module": "index.ts",

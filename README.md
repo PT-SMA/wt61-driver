@@ -43,7 +43,7 @@ tar but not dpkg. The version comes from `package.json`. The package installs:
 The service is installed but not enabled or started:
 
 ```bash
-sudo apt install ./wt61-driver_0.1.0_amd64.deb
+sudo apt install ./wt61-driver_0.1.1_amd64.deb
 sudoedit /etc/default/wt61.conf
 sudo systemctl enable --now wt61-driver
 journalctl -u wt61-driver -f
