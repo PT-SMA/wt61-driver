@@ -56,11 +56,23 @@ export class SerialStream {
     if (this.stopped) return;
     try {
       await this.port.open();
+      this.setSpeed();
       this.lastError = undefined;
       this.setState('open');
     } catch (err) {
       this.lost(err instanceof Error ? err.message : String(err));
+      if (this.port.isOpen) await this.port.close().catch(() => {});
     }
+  }
+
+  /**
+   * bun-serialport hands libc the kernel's speed codes (115200 is 0x1002), but
+   * since glibc 2.42 a speed is the plain number: the port would run at 4098
+   * baud. stty is built against the system's libc, so it is right on both.
+   */
+  private setSpeed() {
+    const { success, stderr } = Bun.spawnSync(['stty', '-F', this.device, String(this.baudRate)]);
+    if (!success) throw new Error(`set ${this.baudRate} baud: ${stderr.toString().trim()}`);
   }
 
   private lost(reason: string) {
